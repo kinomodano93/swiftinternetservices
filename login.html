@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | AetherNet</title>
+  <meta name="description" content="Log in to your AetherNet Client or Admin portal. Manage billing, speed settings, and system health status.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark">
+  <!-- Interactive canvas background -->
+  <canvas id="network-canvas" class="network-canvas"></canvas>
+
+  <div class="auth-page">
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span class="logo-text">Aether<span class="text-cyan">Net</span></span>
+        </a>
+        <h2>Welcome Back</h2>
+        <p>Access your next-generation fiber portal</p>
+      </div>
+
+      <!-- Demo Help box -->
+      <div class="demo-helper">
+        <strong>Demo Login Credentials:</strong>
+        <ul>
+          <li>Client Portal: Click <a href="#" id="quick-client" style="color: var(--cyan); text-decoration: underline; font-weight: bold;">here</a> (user / password)</li>
+          <li>Admin Portal: Click <a href="#" id="quick-admin" style="color: var(--primary); text-decoration: underline; font-weight: bold;">here</a> (admin / password)</li>
+        </ul>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username / Email</label>
+          <input type="text" id="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <label class="form-checkbox">
+            <input type="checkbox">
+            <span>Remember me</span>
+          </label>
+          <a href="#" style="font-size: 0.85rem; color: var(--text-muted);">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account yet? <a href="signup.html">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Canvas background copy-paste logic for simplicity
+    const canvas = document.getElementById('network-canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let particleCount = 40;
+      let connectionDistance = 120;
+      
+      if (window.innerWidth < 768) {
+        particleCount = 20;
+        connectionDistance = 90;
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = (Math.random() - 0.5) * 0.3;
+          this.vy = (Math.random() - 0.5) * 0.3;
+          this.radius = Math.random() * 2 + 1;
+          this.color = Math.random() > 0.5 ? 'rgba(6, 182, 212, 0.4)' : 'rgba(168, 85, 247, 0.3)';
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < connectionDistance) {
+              const alpha = (1 - dist / connectionDistance) * 0.15;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Demo Logins
+    const userField = document.getElementById('username');
+    const passField = document.getElementById('password');
+    const loginForm = document.getElementById('login-form');
+
+    document.getElementById('quick-client').addEventListener('click', (e) => {
+      e.preventDefault();
+      userField.value = 'user';
+      passField.value = 'password';
+      loginForm.dispatchEvent(new Event('submit'));
+    });
+
+    document.getElementById('quick-admin').addEventListener('click', (e) => {
+      e.preventDefault();
+      userField.value = 'admin';
+      passField.value = 'password';
+      loginForm.dispatchEvent(new Event('submit'));
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = userField.value.trim().toLowerCase();
+      if (val.includes('admin')) {
+        window.location.href = 'admin.html';
+      } else {
+        window.location.href = 'portal.html';
+      }
+    });
+  </script>
+</body>
+</html>

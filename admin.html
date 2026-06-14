@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | AetherNet</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="portal-body">
+  <div class="portal-container">
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="portal-menu-overlay" id="portal-overlay"></div>
+
+    <!-- Portal Sidebar -->
+    <aside class="portal-sidebar" id="portal-sidebar">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span class="logo-text">Aether<span class="text-cyan">Net</span></span>
+      </a>
+      
+      <nav class="sidebar-menu" id="sidebar-navigation">
+        <a href="#overview" class="sidebar-item active" data-target="panel-overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          System & Equipment
+        </a>
+        <div class="sidebar-item-group">
+          <a href="#customer" class="sidebar-item" data-target="panel-customer" id="sidebar-customer-trigger">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Customer
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-left: auto; transition: transform 0.2s;" id="submenu-customer-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="sidebar-submenu" id="customer-submenu">
+            <a href="#customer-leads" class="sidebar-submenu-item" data-target="panel-customer-leads">
+              <span style="width: 6px; height: 6px; background: var(--cyan); border-radius: 50%;"></span>
+              Leads
+            </a>
+            <a href="#customer-agents" class="sidebar-submenu-item" data-target="panel-customer-agents">
+              <span style="width: 6px; height: 6px; background: var(--green); border-radius: 50%;"></span>
+              Agents
+            </a>
+            <a href="#customer-list" class="sidebar-submenu-item" data-target="panel-subscribers">
+              <span style="width: 6px; height: 6px; background: var(--primary); border-radius: 50%;"></span>
+              Customers
+            </a>
+          </div>
+        </div>
+        <div class="sidebar-item-group">
+          <a href="#finance" class="sidebar-item" data-target="panel-finance" id="sidebar-finance-trigger">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            Billing & Finance
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-left: auto; transition: transform 0.2s;" id="submenu-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="sidebar-submenu" id="finance-submenu">
+            <a href="#finance-billing" class="sidebar-submenu-item" data-target="panel-finance-billing">
+              <span style="width: 6px; height: 6px; background: var(--cyan); border-radius: 50%;"></span>
+              Billing
+            </a>
+            <a href="#finance-payments" class="sidebar-submenu-item" data-target="panel-finance-payments">
+              <span style="width: 6px; height: 6px; background: var(--green); border-radius: 50%;"></span>
+              Payments
+            </a>
+            <a href="#finance-utilities" class="sidebar-submenu-item" data-target="panel-finance-utilities">
+              <span style="width: 6px; height: 6px; background: var(--primary); border-radius: 50%;"></span>
+              Utilities
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-item" style="color: #f87171;">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="portal-main">
+      
+      <!-- Top Mobile Navbar Header -->
+      <div class="portal-header">
+        <button class="mobile-menu-toggle" id="portal-menu-btn" style="display: none; background: transparent; border: none; color: #fff; cursor: pointer;">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="portal-welcome">
+          <h1>Admin Command Console</h1>
+          <p>Global ISP monitoring, subscriber scaling, and optical path routing controls.</p>
+        </div>
+        <div class="portal-user-card">
+          <div class="user-badge" style="border-color: var(--primary);">
+            <div class="avatar" style="background: var(--grad-primary);">A</div>
+            <span>Super Administrator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-overview Tab Content -->
+      <div class="admin-panel active" id="panel-overview">
+        <!-- Stats Metrics Grid -->
+        <section class="dashboard-grid">
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Active Subscribers</h3>
+              <div class="value text-cyan" id="stat-subscribers-val">12,842</div>
+              <div class="sub">+145 registered this week</div>
+            </div>
+            <div class="stat-icon" style="color: var(--cyan);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Monthly MRR</h3>
+              <div class="value text-green">$629,258</div>
+              <div class="sub">Average ARPU: $49.00/mo</div>
+            </div>
+            <div class="stat-icon" style="color: var(--green);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Backbone Bandwidth</h3>
+              <div class="value text-purple">84.2 Gbps</div>
+              <div class="sub">Total capacity: 100 Gbps</div>
+            </div>
+            <div class="stat-icon" style="color: var(--primary);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two Column System & Equipment Layout -->
+        <div class="portal-two-col">
+          <!-- Left Column (CCR2216 and manual registry) -->
+          <div class="portal-col-full" style="display:flex; flex-direction:column; gap:1.5rem;">
+            
+            <!-- Core Router Panel -->
+            <div class="panel-card glass" id="mikrotik-core-card">
+              <h3>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="color: var(--cyan);"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                MikroTik CCR2216-1G-12XS Core
+              </h3>
+              <div class="router-resource">
+                <span class="router-resource-label">RouterOS API Link</span>
+                <span class="router-resource-val text-green">CONNECTED</span>
+              </div>
+              
+              <div style="margin: 1rem 0;">
+                <div class="router-resource">
+                  <span class="router-resource-label">CPU Load</span>
+                  <span class="router-resource-val" id="ccr-cpu">8%</span>
+                </div>
+                <div class="node-load-bar" style="height:4px; margin-bottom:0.8rem;">
+                  <div class="node-fill cyan" id="ccr-cpu-bar" style="width: 8%; transition: width 0.5s;"></div>
+                </div>
+
+                <div class="router-resource">
+                  <span class="router-resource-label">RAM Allocation</span>
+                  <span class="router-resource-val">3.4 GB / 16.0 GB</span>
+                </div>
+                <div class="node-load-bar" style="height:4px; margin-bottom:0.8rem;">
+                  <div class="node-fill green" style="width: 21%;"></div>
+                </div>
+
+                <div class="router-resource">
+                  <span class="router-resource-label">Core Temperature</span>
+                  <span class="router-resource-val" id="ccr-temp">41°C</span>
+                </div>
+              </div>
+
+              <div class="gateway-control-panel" style="margin-top:0.5rem; padding-top:0.5rem;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                  <button class="btn btn-glass" id="btn-ccr-backup" style="font-size:0.75rem; padding:0.4rem;">Backup .rsc</button>
+                  <button class="btn btn-glass" id="btn-ccr-ping" style="font-size:0.75rem; padding:0.4rem;">Ping OLTs</button>
+                </div>
+              </div>
+
+              <!-- Terminal Output Log -->
+              <div class="terminal-console" id="ccr-console">
+                <div class="terminal-line info">AetherNet Core Router CCR2216 Console v7.12.1</div>
+                <div class="terminal-line success">[API] Connected to AetherNet Client manager backend.</div>
+                <div class="terminal-line success">[System] simple-queues synced: 4 rules active.</div>
+              </div>
+            </div>
+
+            <!-- Network Equipment Registry -->
+            <div class="panel-card glass" id="equipment-registry-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3 style="margin:0;">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="color: var(--cyan);"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                  MikroTik Equipment Registry
+                </h3>
+                <button class="btn btn-glass" id="btn-show-add-device" style="font-size:0.75rem; padding:0.3rem 0.6rem;">+ Add Device</button>
+              </div>
+
+              <!-- Inline form (hidden by default) -->
+              <form id="add-device-form" style="display:none; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:1rem; margin-bottom:1rem; animation:slideUp 0.3s ease-out;">
+                <div class="support-form-group" style="margin-bottom:0.6rem;">
+                  <label style="font-size:0.75rem; color:var(--text-muted);">Device Identity Name</label>
+                  <input type="text" id="dev-name" placeholder="e.g. Oakland Edge Switch" style="font-size:0.8rem; padding:0.4rem; width:100%; box-sizing:border-box;" required>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.6rem;">
+                  <div class="support-form-group" style="margin-bottom:0;">
+                    <label style="font-size:0.75rem; color:var(--text-muted);">IP Address</label>
+                    <input type="text" id="dev-ip" placeholder="10.42.50.1" style="font-size:0.8rem; padding:0.4rem; width:100%; box-sizing:border-box;" required>
+                  </div>
+                  <div class="support-form-group" style="margin-bottom:0;">
+                    <label style="font-size:0.75rem; color:var(--text-muted);">Model Profile</label>
+                    <select id="dev-model" style="font-size:0.8rem; padding:0.4rem; height:auto; width:100%; box-sizing:border-box;">
+                      <option value="CCR2004-16G-2S+">CCR2004-16G</option>
+                      <option value="RB5009UG+S+IN">RB5009 Router</option>
+                      <option value="CRS326-24G-2S+">CRS326 Switch</option>
+                      <option value="hAP ax³">hAP ax³ Gateway</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.8rem;">
+                  <button type="button" class="btn btn-toggle" id="btn-cancel-add-device" style="font-size:0.75rem; padding:0.3rem 0.6rem;">Cancel</button>
+                  <button type="submit" class="btn btn-primary" style="font-size:0.75rem; padding:0.3rem 0.6rem;">Save Device</button>
+                </div>
+              </form>
+
+              <!-- Device list -->
+              <div class="devices-list" id="mikrotik-devices-list">
+                <div class="device-item" style="padding: 0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.03);">
+                  <div class="device-info">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="color: var(--cyan);"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg>
+                    <div class="device-details">
+                      <h4 style="margin:0; font-size:0.85rem;">AetherNet Core Gateway (CCR2216)</h4>
+                      <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">10.42.0.1 • RouterOS API Connected</p>
+                    </div>
+                  </div>
+                  <span class="badge badge-green">Online</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column (Nodes splitters and tickets) -->
+          <div class="portal-col-full" style="display:flex; flex-direction:column; gap:1.5rem;">
+            
+            <!-- Splitter Nodes Backbone Load -->
+            <div class="panel-card glass">
+              <h3>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="color: var(--cyan);"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                Splitter Nodes Backbone load
+              </h3>
+              <div class="nodes-grid">
+                
+                <div class="node-item">
+                  <div class="node-details">
+                    <span class="node-name">SF Bay Splitter Node SF-1</span>
+                    <span class="node-load-text" id="node-sf-load">74%</span>
+                  </div>
+                  <div class="node-load-bar">
+                    <div class="node-fill cyan" id="node-sf-bar" style="width: 74%;"></div>
+                  </div>
+                </div>
+
+                <div class="node-item">
+                  <div class="node-details">
+                    <span class="node-name">Oakland Distribution Node OK-3</span>
+                    <span class="node-load-text" id="node-ok-load">89%</span>
+                  </div>
+                  <div class="node-load-bar">
+                    <div class="node-fill warning" id="node-ok-bar" style="width: 89%;"></div>
+                  </div>
+                </div>
+
+                <div class="node-item">
+                  <div class="node-details">
+                    <span class="node-name">San Jose Node SJ-2</span>
+                    <span class="node-load-text" id="node-sj-load">42%</span>
+                  </div>
+                  <div class="node-load-bar">
+                    <div class="node-fill green" id="node-sj-bar" style="width: 42%;"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Pending Ticket Queue -->
+            <div class="panel-card glass">
+              <h3>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="color: var(--primary);"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                Pending Help Tickets (<span id="ticket-queue-count">2</span>)
+              </h3>
+              <div class="tickets-history-list" id="admin-ticket-queue" style="margin-top:0;">
+                
+                <div class="ticket-item" id="ticket-id-1" style="transition: opacity 0.4s ease-out, transform 0.4s ease-out;">
+                  <div class="ticket-head">
+                    <span class="ticket-subject">Billing dispute - June 1 Invoice</span>
+                    <span class="badge badge-amber">Billing</span>
+                  </div>
+                  <p class="ticket-desc" style="margin-bottom:0.6rem;">Client Sarah Connor reports auto-pay failed. Wants credit check.</p>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button class="btn btn-toggle" onclick="resolveTicket(1)" style="font-size:0.75rem; padding: 0.2rem 0.6rem;">Resolve Ticket</button>
+                  </div>
+                </div>
+
+                <div class="ticket-item" id="ticket-id-2" style="transition: opacity 0.4s ease-out, transform 0.4s ease-out;">
+                  <div class="ticket-head">
+                    <span class="ticket-subject">Gateway attenuating signal</span>
+                    <span class="badge badge-purple">Hardware</span>
+                  </div>
+                  <p class="ticket-desc" style="margin-bottom:0.6rem;">Client John Doe reports router drops 5GHz band intermittently.</p>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button class="btn btn-toggle" onclick="resolveTicket(2)" style="font-size:0.75rem; padding: 0.2rem 0.6rem;">Resolve Ticket</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-customer-leads Tab Content -->
+      <div class="admin-panel" id="panel-customer-leads">
+        <!-- Lead metrics row -->
+        <section class="dashboard-grid" style="margin-top: 1rem;">
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Total Leads</h3>
+              <div class="value text-cyan">142</div>
+              <div class="sub">+24 incoming from landing page</div>
+            </div>
+            <div class="stat-icon" style="color: var(--cyan);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Conversion Rate</h3>
+              <div class="value text-green">18.4%</div>
+              <div class="sub">Target: 20% overall</div>
+            </div>
+            <div class="stat-icon" style="color: var(--green);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Demo Scheduled</h3>
+              <div class="value text-purple">12 Leads</div>
+              <div class="sub">Requires follow-up calls</div>
+            </div>
+            <div class="stat-icon" style="color: var(--primary);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leads Table -->
+        <div class="panel-card glass" style="overflow: hidden; margin-top: 1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="margin:0;">ISP Business Leads</h3>
+            <button class="btn btn-primary" style="font-size:0.75rem; padding:0.3rem 0.6rem;">+ Add Lead</button>
+          </div>
+          
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Lead Name</th>
+                  <th>Contact Email</th>
+                  <th>Location</th>
+                  <th>Interested Tier</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">Miles Dyson</td>
+                  <td>dyson@cyberdyne.co</td>
+                  <td>SF Bay</td>
+                  <td>500 Mbps</td>
+                  <td><span class="badge badge-purple">Proposal Sent</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Thomas Anderson</td>
+                  <td>tanderson@metacortex.com</td>
+                  <td>Oakland</td>
+                  <td>300 Mbps</td>
+                  <td><span class="badge badge-green">Demo Scheduled</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Trinity Moss</td>
+                  <td>trinity@matrix.net</td>
+                  <td>San Jose</td>
+                  <td>500 Mbps</td>
+                  <td><span class="badge badge-cyan">New</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">John Connor</td>
+                  <td>j.connor@resistance.org</td>
+                  <td>SF Bay</td>
+                  <td>200 Mbps</td>
+                  <td><span class="badge badge-amber">Contacted</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-customer-agents Tab Content -->
+      <div class="admin-panel" id="panel-customer-agents">
+        <!-- Agent stats row -->
+        <section class="dashboard-grid" style="margin-top: 1rem;">
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Active Agents</h3>
+              <div class="value text-cyan">8 Representatives</div>
+              <div class="sub">Targeting 3 main territories</div>
+            </div>
+            <div class="stat-icon" style="color: var(--cyan);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Top Performer</h3>
+              <div class="value text-green">Agent Smith</div>
+              <div class="sub">32 subscription conversions</div>
+            </div>
+            <div class="stat-icon" style="color: var(--green);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Agent Commissions</h3>
+              <div class="value text-purple">$4,200.00</div>
+              <div class="sub">Payable on next cycle</div>
+            </div>
+            <div class="stat-icon" style="color: var(--primary);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Agents Table -->
+        <div class="panel-card glass" style="overflow: hidden; margin-top: 1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="margin:0;">Registered Sales Agents</h3>
+            <button class="btn btn-primary" style="font-size:0.75rem; padding:0.3rem 0.6rem;">+ Register Agent</button>
+          </div>
+          
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Agent Name</th>
+                  <th>Primary Territory</th>
+                  <th>Active Referrals</th>
+                  <th>Commissions Earned</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">Agent Smith</td>
+                  <td>SF Bay</td>
+                  <td>32 clients</td>
+                  <td style="font-weight: 600; color: var(--green);">+$1,560.00</td>
+                  <td><span class="badge badge-green">Active</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Morpheus Fishburne</td>
+                  <td>Oakland</td>
+                  <td>18 clients</td>
+                  <td style="font-weight: 600; color: var(--green);">+$880.00</td>
+                  <td><span class="badge badge-green">Active</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Agent Jones</td>
+                  <td>San Jose</td>
+                  <td>14 clients</td>
+                  <td style="font-weight: 600; color: var(--green);">+$620.00</td>
+                  <td><span class="badge badge-amber">Away</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Agent Brown</td>
+                  <td>San Jose</td>
+                  <td>25 clients</td>
+                  <td style="font-weight: 600; color: var(--green);">+$1,140.00</td>
+                  <td><span class="badge badge-green">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-subscribers Tab Content -->
+      <div class="admin-panel" id="panel-subscribers">
+        <!-- Subscriber management table card (spans full width!) -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem;">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="color: var(--cyan);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Subscriber Management Directory
+            </h3>
+            <button class="btn btn-primary" id="btn-add-customer" style="font-size:0.75rem; padding:0.3rem 0.6rem;">+ Add Customer</button>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Manage status profile settings, throttle bandwidth speed profiles, or suspend active connections.</p>
+          
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>IP Routing</th>
+                  <th>Simple Queue Target</th>
+                  <th>Plan Tier</th>
+                  <th>Status</th>
+                  <th>Administrative Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subscriber-table-rows">
+                <!-- Rows populated by JS for interactive updates -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-finance-billing Tab Content -->
+      <div class="admin-panel" id="panel-finance-billing">
+        <!-- Finance metrics row (Billing) -->
+        <section class="dashboard-grid">
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Total Monthly Billed</h3>
+              <div class="value text-cyan" id="stat-finance-income">$629,258</div>
+              <div class="sub">Subscription collections & setup fees</div>
+            </div>
+            <div class="stat-icon" style="color: var(--cyan);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Active Subscriber Lines</h3>
+              <div class="value text-green">12,842</div>
+              <div class="sub">Average ARPU: $49.00/mo</div>
+            </div>
+            <div class="stat-icon" style="color: var(--green);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Next Auto-Billing Cycle</h3>
+              <div class="value text-purple">July 1</div>
+              <div class="sub">Auto-pay batch hook enabled</div>
+            </div>
+            <div class="stat-icon" style="color: var(--primary);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two column layout: Left Income table, Right SVG Revenue Share Chart -->
+        <div class="portal-two-col" style="margin-top:1.5rem;">
+          <!-- Left side Ledger -->
+          <div class="panel-card glass" style="flex:1.6; overflow:hidden;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;">ISP Income Ledger</h3>
+              <div style="display:flex; gap:0.5rem;">
+                <button class="btn btn-primary" id="btn-show-billing-form" style="font-size:0.75rem; padding:0.3rem 0.6rem;">+ Single Bill</button>
+                <button class="btn btn-toggle" id="btn-bulk-generate" style="font-size:0.75rem; padding:0.3rem 0.6rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">+ Bulk Generate</button>
+              </div>
+            </div>
+
+
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Invoice ID</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="billing-ledger-rows">
+                  <!-- JS populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right side Revenue Share graph -->
+          <div class="panel-card glass" style="flex:0.9; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="margin:0 0 0.5rem 0;">Income Loop Share</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">Regional subscriber revenue allocations.</p>
+            </div>
+            
+            <div style="display:flex; justify-content:center; align-items:flex-end; height:180px; gap:2rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom:1rem;">
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="chart-bar-income" style="width: 20px; height: 120px; border-radius:3px 3px 0 0;" title="SF: $320,000"></div>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">SF Bay</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="chart-bar-income" style="width: 20px; height: 95px; border-radius:3px 3px 0 0;" title="Oakland: $198,000"></div>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">Oakland</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="chart-bar-income" style="width: 20px; height: 65px; border-radius:3px 3px 0 0;" title="SJ: $111,258"></div>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">San Jose</span>
+              </div>
+            </div>
+            <div style="text-align:center; font-size:0.75rem; color:var(--text-muted);">
+              Total Monthly Income: <span class="text-cyan" style="font-weight:600;" id="billing-chart-total">$629,258</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-finance-payments Tab Content -->
+      <div class="admin-panel" id="panel-finance-payments">
+        <!-- Finance metrics row (Payments) -->
+        <section class="dashboard-grid">
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Payments Settled</h3>
+              <div class="value text-green" id="stat-payments-settled">$624,108</div>
+              <div class="sub">99.2% successful transactions</div>
+            </div>
+            <div class="stat-icon" style="color: var(--green);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Pending Settlements</h3>
+              <div class="value text-cyan" id="stat-payments-pending">$5,150</div>
+              <div class="sub">Batch ACH and manual checks</div>
+            </div>
+            <div class="stat-icon" style="color: var(--cyan);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Active Gateways</h3>
+              <div class="value text-purple">3 Online</div>
+              <div class="sub">Stripe, PayPal, Crypto Hook</div>
+            </div>
+            <div class="stat-icon" style="color: var(--primary);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payments Grid columns -->
+        <div class="portal-two-col" style="margin-top:1.5rem;">
+          <!-- Left side Gateways table -->
+          <div class="panel-card glass" style="flex:1.2;">
+            <h3>Active Billing Gateways</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Manage API payment processors and webhooks integration.</p>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Gateway Identity</th>
+                    <th>Type</th>
+                    <th>Webhook URL</th>
+                    <th>Status</th>
+                    <th>Diagnostics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;">Stripe API Integration</td>
+                    <td style="font-size:0.8rem; color:var(--text-muted);">Credit / Debit</td>
+                    <td style="font-family:monospace; font-size:0.75rem;">/api/v1/stripe-hook</td>
+                    <td><span class="badge badge-green">Connected</span></td>
+                    <td><button class="btn btn-glass" style="font-size:0.7rem; padding:0.25rem 0.5rem;" onclick="testGateway('Stripe')">Test Hook</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;">PayPal Merchant Center</td>
+                    <td style="font-size:0.8rem; color:var(--text-muted);">Express Wallet</td>
+                    <td style="font-family:monospace; font-size:0.75rem;">/api/v1/paypal-hook</td>
+                    <td><span class="badge badge-green">Connected</span></td>
+                    <td><button class="btn btn-glass" style="font-size:0.7rem; padding:0.25rem 0.5rem;" onclick="testGateway('PayPal')">Test Hook</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;">AetherNet Crypto Gateway</td>
+                    <td style="font-size:0.8rem; color:var(--text-muted);">BTC/USDC Layer-2</td>
+                    <td style="font-family:monospace; font-size:0.75rem;">/api/v1/crypto-hook</td>
+                    <td><span class="badge badge-amber">Syncing</span></td>
+                    <td><button class="btn btn-glass" style="font-size:0.7rem; padding:0.25rem 0.5rem;" onclick="testGateway('Crypto')">Test Hook</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right side Invoice Logs -->
+          <div class="panel-card glass" style="flex:1.3; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3>Recent Payment Attempts</h3>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Real-time checkout webhook responses.</p>
+              
+              <div style="display:flex; flex-direction:column; gap:0.6rem;" id="recent-payments-list">
+                <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:6px; padding:0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <h5 style="margin:0; font-size:0.8rem;">Sarah Connor (s.connor@sky.net)</h5>
+                    <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">Invoice #AE-4819 • Stripe Webhook</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="badge badge-green">Settled</span>
+                    <p style="margin:0; font-size:0.75rem; font-weight:600; color:var(--green);">$200.00</p>
+                  </div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:6px; padding:0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <h5 style="margin:0; font-size:0.8rem;">John Doe (john.doe@aethernet.net)</h5>
+                    <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">Invoice #AE-4820 • PayPal IPN</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="badge badge-green">Settled</span>
+                    <p style="margin:0; font-size:0.75rem; font-weight:600; color:var(--green);">$300.00</p>
+                  </div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); border-radius:6px; padding:0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <h5 style="margin:0; font-size:0.8rem;">Alice Smith (alice.s@wonderland.co)</h5>
+                    <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">Invoice #AE-4821 • Stripe Auto-pay</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="badge badge-expense">Failed</span>
+                    <p style="margin:0; font-size:0.75rem; font-weight:600; color:#f87171;">$100.00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- panel-finance-utilities Tab Content -->
+      <div class="admin-panel" id="panel-finance-utilities">
+        <!-- Finance metrics row (Utilities) -->
+        <section class="dashboard-grid">
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Total Utilities Expense</h3>
+              <div class="value text-purple" id="stat-finance-expenses">$142,400</div>
+              <div class="sub">Backbone leases, power & payroll</div>
+            </div>
+            <div class="stat-icon" style="color: var(--primary);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Backbone Lease commitments</h3>
+              <div class="value text-cyan">$83,000</div>
+              <div class="sub">Equinix SF-1 & Cogent transit</div>
+            </div>
+            <div class="stat-icon" style="color: var(--cyan);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+          </div>
+          <div class="card-stat glass">
+            <div class="stat-details">
+              <h3>Payroll / Support Load</h3>
+              <div class="value text-green">$38,000</div>
+              <div class="sub">12 active operations staff</div>
+            </div>
+            <div class="stat-icon" style="color: var(--green);">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Utilities two col ledger grid -->
+        <div class="portal-two-col" style="margin-top:1.5rem;">
+          <!-- Left side Ledger -->
+          <div class="panel-card glass" style="flex:1.6; overflow:hidden;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;">ISP Expense Ledger</h3>
+              <button class="btn btn-primary" id="btn-show-expense-form" style="font-size:0.75rem; padding:0.3rem 0.6rem;">+ Record Expense</button>
+            </div>
+
+            <!-- Transaction input form (locks type to Expense) -->
+            <form id="expense-form" style="display:none; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:1.2rem; margin-bottom:1.5rem; animation:slideUp 0.3s ease-out;">
+              <h4 style="margin:0 0 1rem 0; font-size:0.9rem;">Record New Expense Entry</h4>
+              <div class="finance-form-grid">
+                <div class="support-form-group" style="margin-bottom:0;">
+                  <label style="font-size:0.75rem; color:var(--text-muted);">Description</label>
+                  <input type="text" id="exp-desc" placeholder="e.g. Co-location power lease" style="font-size:0.8rem; padding:0.4rem; width:100%; box-sizing:border-box;" required>
+                </div>
+                <div class="support-form-group" style="margin-bottom:0;">
+                  <label style="font-size:0.75rem; color:var(--text-muted);">Category</label>
+                  <select id="exp-category" style="font-size:0.8rem; padding:0.4rem; height:auto; width:100%; box-sizing:border-box;">
+                    <option value="Backbone Lease">Backbone Transit Lease</option>
+                    <option value="Colocation Power">Co-location Power</option>
+                    <option value="Payroll">Staff Payroll</option>
+                    <option value="Marketing">Ad Operations</option>
+                    <option value="Hardware">Network Hardware</option>
+                  </select>
+                </div>
+                <div class="support-form-group" style="margin-bottom:0;">
+                  <label style="font-size:0.75rem; color:var(--text-muted);">Amount ($)</label>
+                  <input type="number" id="exp-amount" placeholder="1200" style="font-size:0.8rem; padding:0.4rem; width:100%; box-sizing:border-box;" required>
+                </div>
+              </div>
+              <div style="display:flex; align-items:flex-end; justify-content:flex-end; gap:0.5rem; margin-top:0.8rem;">
+                <button type="button" class="btn btn-toggle" id="btn-cancel-expense" style="font-size:0.75rem; padding:0.4rem 0.8rem;">Cancel</button>
+                <button type="submit" class="btn btn-primary" style="font-size:0.75rem; padding:0.4rem 0.8rem;">Save Entry</button>
+              </div>
+            </form>
+
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="expense-ledger-rows">
+                  <!-- JS populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right side expense chart -->
+          <div class="panel-card glass" style="flex:0.9; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="margin:0 0 0.5rem 0;">Expense Loop Share</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">Regional network transit loop operations costs.</p>
+            </div>
+            
+            <div style="display:flex; justify-content:center; align-items:flex-end; height:180px; gap:2rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom:1rem;">
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="chart-bar-expense" style="width: 20px; height: 90px; border-radius:3px 3px 0 0;" title="SF: $65,000"></div>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">SF Bay</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="chart-bar-expense" style="width: 20px; height: 60px; border-radius:3px 3px 0 0;" title="Oakland: $42,000"></div>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">Oakland</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="chart-bar-expense" style="width: 20px; height: 35px; border-radius:3px 3px 0 0;" title="SJ: $21,000"></div>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">San Jose</span>
+              </div>
+            </div>
+            <div style="text-align:center; font-size:0.75rem; color:var(--text-muted);">
+              Total Monthly Expenses: <span class="text-purple" style="font-weight:600;" id="expense-chart-total">$142,400</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  <!-- Bulk Billing Custom Modal Overlay -->
+  <div class="modal-overlay" id="modal-bulk-billing">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Generate Bill</h3>
+        <button class="modal-close" id="btn-close-bulk-modal">&times;</button>
+      </div>
+      <p class="modal-desc">
+        This action will scan all active customers and generate an invoice for any who have not yet been billed for the selected period. Already-invoiced customers will be skipped.
+      </p>
+      
+      <form id="form-bulk-billing">
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label for="bulk-month">Month</label>
+            <select class="modal-select" id="bulk-month">
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June" selected>June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div class="modal-form-group">
+            <label for="bulk-year">Year</label>
+            <select class="modal-select" id="bulk-year">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="modal-form-group" style="margin-bottom:1.5rem;">
+          <label for="bulk-coverage">Coverage Area</label>
+          <select class="modal-select" id="bulk-coverage">
+            <option value="All">All Areas</option>
+            <option value="SF">SF Bay</option>
+            <option value="Oakland">Oakland</option>
+            <option value="San Jose">San Jose</option>
+          </select>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="modal-btn-cancel" id="btn-cancel-bulk-modal">Cancel</button>
+          <button type="submit" class="modal-btn-submit">Generate Invoices</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Single Billing Custom Modal Overlay -->
+  <div class="modal-overlay" id="modal-single-billing">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Add</h3>
+        <button class="modal-close" id="btn-close-single-modal">&times;</button>
+      </div>
+      
+      <form id="form-single-billing">
+        <div class="modal-form-group" style="margin-bottom:1.2rem;">
+          <label for="single-account">Account</label>
+          <select class="modal-select" id="single-account" required>
+            <option value="" disabled selected>Select account</option>
+          </select>
+        </div>
+
+        <div class="modal-form-row" style="margin-bottom:1.5rem;">
+          <div class="modal-form-group">
+            <label for="single-month">Month</label>
+            <select class="modal-select" id="single-month">
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June" selected>June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div class="modal-form-group">
+            <label for="single-year">Year</label>
+            <select class="modal-select" id="single-year">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="modal-btn-cancel" id="btn-cancel-single-modal">Cancel</button>
+          <button type="submit" class="modal-btn-submit">Generate Invoice</button>
+        </div>
+      </form>
+    </div>
+  <!-- Add Customer Custom Modal Overlay -->
+  <div class="modal-overlay" id="modal-add-customer">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Add Customer</h3>
+        <button class="modal-close" id="btn-close-customer-modal">&times;</button>
+      </div>
+      
+      <form id="form-add-customer">
+        <div class="modal-form-group" style="margin-bottom:1.2rem;">
+          <label for="cust-name">Full Name</label>
+          <input type="text" class="modal-input" id="cust-name" placeholder="e.g. John Smith" required>
+        </div>
+
+        <div class="modal-form-group" style="margin-bottom:1.2rem;">
+          <label for="cust-email">Email Address</label>
+          <input type="email" class="modal-input" id="cust-email" placeholder="e.g. j.smith@gmail.com" required>
+        </div>
+
+        <div class="modal-form-row" style="margin-bottom:1.2rem;">
+          <div class="modal-form-group">
+            <label for="cust-plan">Plan Tier</label>
+            <select class="modal-select" id="cust-plan" required>
+              <option value="1">50 Mbps ($29/mo)</option>
+              <option value="2">100 Mbps ($39/mo)</option>
+              <option value="3" selected>200 Mbps ($49/mo)</option>
+              <option value="4">300 Mbps ($59/mo)</option>
+              <option value="5">500 Mbps ($79/mo)</option>
+            </select>
+          </div>
+          <div class="modal-form-group">
+            <label for="cust-location">Location</label>
+            <select class="modal-select" id="cust-location" required>
+              <option value="SF">SF Bay</option>
+              <option value="Oakland">Oakland</option>
+              <option value="San Jose">San Jose</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-form-group" style="margin-bottom:1.5rem;">
+          <label for="cust-ip">IP Address</label>
+          <input type="text" class="modal-input" id="cust-ip" value="10.42.100." required>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="modal-btn-cancel" id="btn-cancel-customer-modal">Cancel</button>
+          <button type="submit" class="modal-btn-submit">Add Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Subscribers Mock Data
+    const subscribers = [
+      { id: 101, name: 'Sarah Connor', email: 's.connor@sky.net', ip: '10.42.100.81', plan: '3', active: true, location: 'SF' },
+      { id: 102, name: 'John Doe', email: 'john.doe@aethernet.net', ip: '10.42.100.12', plan: '4', active: true, location: 'Oakland' },
+      { id: 103, name: 'Alice Smith', email: 'alice.s@wonderland.co', ip: '10.42.101.44', plan: '2', active: false, location: 'San Jose' },
+      { id: 104, name: 'Neo Anderson', email: 'neo@thematrix.com', ip: '10.42.100.01', plan: '5', active: true, location: 'SF' }
+    ];
+
+    const plansMapping = {
+      '1': '50 Mbps',
+      '2': '100 Mbps',
+      '3': '200 Mbps',
+      '4': '300 Mbps',
+      '5': '500 Mbps'
+    };
+
+    // Render Subscribers Table
+    const tableBody = document.getElementById('subscriber-table-rows');
+
+    // Terminal Log helper
+    const terminalConsole = document.getElementById('ccr-console');
+    function logToTerminal(text, type = 'cmd') {
+      const line = document.createElement('div');
+      line.className = `terminal-line ${type}`;
+      line.textContent = text;
+      terminalConsole.appendChild(line);
+      terminalConsole.scrollTop = terminalConsole.scrollHeight;
+    }
+
+    function renderSubscribers() {
+      tableBody.innerHTML = '';
+      subscribers.forEach(sub => {
+        const tr = document.createElement('tr');
+        const qName = `queue_${sub.name.toLowerCase().replace(' ', '_')}`;
+        tr.innerHTML = `
+          <td style="font-weight:600;">
+            ${sub.name}
+            <span style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">${sub.email}</span>
+          </td>
+          <td style="font-family:monospace; font-size:0.8rem; color:var(--text-muted);">${sub.ip}</td>
+          <td style="font-family:monospace; font-size:0.8rem; color:var(--text-muted);">${qName}</td>
+          <td>
+            <select class="admin-select-speed" onchange="adjustPlan(${sub.id}, this.value)">
+              <option value="1" ${sub.plan === '1' ? 'selected' : ''}>50M Symmetrical</option>
+              <option value="2" ${sub.plan === '2' ? 'selected' : ''}>100M Symmetrical</option>
+              <option value="3" ${sub.plan === '3' ? 'selected' : ''}>200M Symmetrical</option>
+              <option value="4" ${sub.plan === '4' ? 'selected' : ''}>300M Symmetrical</option>
+              <option value="5" ${sub.plan === '5' ? 'selected' : ''}>500M Symmetrical</option>
+            </select>
+          </td>
+          <td>
+            <span class="badge ${sub.active ? 'badge-green' : 'badge-amber'}">${sub.active ? 'Active' : 'Suspended'}</span>
+          </td>
+          <td>
+            <div class="admin-action-row">
+              <button class="btn-admin ${sub.active ? 'btn-admin-suspend' : 'btn-admin-activate'}" onclick="toggleStatus(${sub.id})">
+                ${sub.active ? 'Suspend Line' : 'Activate Line'}
+              </button>
+            </div>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    // Toggle active status
+    window.toggleStatus = function(id) {
+      const sub = subscribers.find(s => s.id === id);
+      if (sub) {
+        sub.active = !sub.active;
+        renderSubscribers();
+        
+        const qName = `queue_${sub.name.toLowerCase().replace(' ', '_')}`;
+        if (sub.active) {
+          const speedText = plansMapping[sub.plan];
+          logToTerminal(`/queue simple set [find name="${qName}"] max-limit=${speedText}/${speedText} comment="Active fiber"`, 'cmd');
+          logToTerminal(`[API] Rule "${qName}" enabled: max-limit set to ${speedText}`, 'success');
+        } else {
+          logToTerminal(`/queue simple set [find name="${qName}"] max-limit=64k/64k comment="Suspended"`, 'cmd');
+          logToTerminal(`[API] Rule "${qName}" suspended: throttled to 64 Kbps`, 'info');
+        }
+      }
+    };
+
+    // Adjust user speeds
+    window.adjustPlan = function(id, newPlan) {
+      const sub = subscribers.find(s => s.id === id);
+      if (sub) {
+        sub.plan = newPlan;
+        const speedText = plansMapping[newPlan];
+        const qName = `queue_${sub.name.toLowerCase().replace(' ', '_')}`;
+        
+        logToTerminal(`/queue simple set [find name="${qName}"] max-limit=${speedText}/${speedText}`, 'cmd');
+        logToTerminal(`[API] Queue "${qName}" updated successfully. QoS limits updated.`, 'success');
+      }
+    };
+
+    renderSubscribers();
+
+    // Resolve support tickets
+    let openTicketsCount = 2;
+    window.resolveTicket = function(ticketId) {
+      const ticketEl = document.getElementById(`ticket-id-${ticketId}`);
+      if (ticketEl) {
+        ticketEl.style.opacity = '0';
+        ticketEl.style.transform = 'translateY(-10px)';
+        
+        setTimeout(() => {
+          ticketEl.remove();
+          openTicketsCount--;
+          document.getElementById('ticket-queue-count').textContent = openTicketsCount;
+          if (openTicketsCount === 0) {
+            document.getElementById('admin-ticket-queue').innerHTML = '<p style="font-size:0.85rem; color:var(--text-muted); padding:1rem; text-align:center;">All help desk tickets resolved.</p>';
+          }
+        }, 400);
+      }
+    };
+
+    // Backup & Ping CCR Actions
+    document.getElementById('btn-ccr-backup').addEventListener('click', () => {
+      logToTerminal(`/system backup save name=aethernet_backup`, 'cmd');
+      setTimeout(() => {
+        logToTerminal(`[System] Backup file "aethernet_backup.rsc" created and saved.`, 'success');
+      }, 500);
+    });
+
+    document.getElementById('btn-ccr-ping').addEventListener('click', () => {
+      logToTerminal(`/ping count=3 address=10.42.0.1`, 'cmd');
+      setTimeout(() => {
+        logToTerminal(`  SEQ=1 HOST=10.42.0.1 TIME=1.2ms`, 'info');
+        logToTerminal(`  SEQ=2 HOST=10.42.0.1 TIME=0.9ms`, 'info');
+        logToTerminal(`  SEQ=3 HOST=10.42.0.1 TIME=1.0ms`, 'info');
+        logToTerminal(`[System] Ping response complete. Packet Loss: 0%`, 'success');
+      }, 600);
+    });
+
+    // Simulate Node load adjustments
+    setInterval(() => {
+      // SF node drifts between 71 and 78%
+      const sfLoad = Math.floor(71 + Math.random() * 7);
+      document.getElementById('node-sf-load').textContent = `${sfLoad}%`;
+      document.getElementById('node-sf-bar').style.width = `${sfLoad}%`;
+
+      // OK node drifts between 86 and 93%
+      const okLoad = Math.floor(86 + Math.random() * 7);
+      document.getElementById('node-ok-load').textContent = `${okLoad}%`;
+      document.getElementById('node-ok-bar').style.width = `${okLoad}%`;
+
+      // SJ node drifts between 40 and 46%
+      const sjLoad = Math.floor(40 + Math.random() * 6);
+      document.getElementById('node-sj-load').textContent = `${sjLoad}%`;
+      document.getElementById('node-sj-bar').style.width = `${sjLoad}%`;
+
+      // CCR CPU & Temp updates
+      const ccrCpu = Math.floor(4 + Math.random() * 8);
+      document.getElementById('ccr-cpu').textContent = `${ccrCpu}%`;
+      document.getElementById('ccr-cpu-bar').style.width = `${ccrCpu}%`;
+      const tempVal = Math.floor(40 + Math.random() * 3);
+      document.getElementById('ccr-temp').textContent = `${tempVal}°C`;
+    }, 3000);
+
+    // MikroTik Device Registry Form Actions
+    const showAddBtn = document.getElementById('btn-show-add-device');
+    const cancelAddBtn = document.getElementById('btn-cancel-add-device');
+    const addDeviceForm = document.getElementById('add-device-form');
+    const devicesListContainer = document.getElementById('mikrotik-devices-list');
+
+    showAddBtn.addEventListener('click', () => {
+      addDeviceForm.style.display = 'block';
+    });
+
+    cancelAddBtn.addEventListener('click', () => {
+      addDeviceForm.style.display = 'none';
+      addDeviceForm.reset();
+    });
+
+    addDeviceForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('dev-name').value;
+      const ip = document.getElementById('dev-ip').value;
+      const model = document.getElementById('dev-model').value;
+
+      // Log RouterOS CLI commands in CCR console
+      logToTerminal(`/tool netwatch add host=${ip} comment="${name} monitoring"`, 'cmd');
+      logToTerminal(`[API] Registering ${model} router identity: "${name}" at ${ip}...`, 'info');
+      
+      setTimeout(() => {
+        logToTerminal(`[API] Connected to ${name} (${ip}) via secure API port 8728.`, 'success');
+        
+        // Add device to registry listing
+        const devItem = document.createElement('div');
+        devItem.className = 'device-item';
+        devItem.style.padding = '0.6rem 0';
+        devItem.style.borderBottom = '1px solid rgba(255,255,255,0.03)';
+        devItem.style.animation = 'slideUp 0.3s ease-out forwards';
+        devItem.innerHTML = `
+          <div class="device-info">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="color: var(--cyan);"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg>
+            <div class="device-details">
+              <h4 style="margin:0; font-size:0.85rem;">${name} (${model})</h4>
+              <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">${ip} • RouterOS API Connected</p>
+            </div>
+          </div>
+          <span class="badge badge-green">Online</span>
+        `;
+        devicesListContainer.appendChild(devItem);
+        
+        // Reset and hide form
+        addDeviceForm.style.display = 'none';
+        addDeviceForm.reset();
+        alert(`Equipment identity "${name}" successfully registered into active RouterOS network loop.`);
+      }, 1000);
+    });
+
+    // ==========================================================
+    // Accordion Submenu & Tab switching logic
+    // ==========================================================
+    const sidebarItems = document.querySelectorAll('#sidebar-navigation .sidebar-item');
+    const submenuItems = document.querySelectorAll('.sidebar-submenu-item');
+    const adminPanels = document.querySelectorAll('.admin-panel');
+    
+    const financeSubmenu = document.getElementById('finance-submenu');
+    const submenuArrow = document.getElementById('submenu-arrow');
+    const financeTrigger = document.getElementById('sidebar-finance-trigger');
+
+    const customerSubmenu = document.getElementById('customer-submenu');
+    const customerArrow = document.getElementById('submenu-customer-arrow');
+    const customerTrigger = document.getElementById('sidebar-customer-trigger');
+
+    function toggleFinanceSubmenu(expand) {
+      if (expand) {
+        financeSubmenu.classList.add('expanded');
+        submenuArrow.style.transform = 'rotate(180deg)';
+      } else {
+        financeSubmenu.classList.remove('expanded');
+        submenuArrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function toggleCustomerSubmenu(expand) {
+      if (expand) {
+        customerSubmenu.classList.add('expanded');
+        customerArrow.style.transform = 'rotate(180deg)';
+      } else {
+        customerSubmenu.classList.remove('expanded');
+        customerArrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    financeTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isExpanded = financeSubmenu.classList.contains('expanded');
+      toggleFinanceSubmenu(!isExpanded);
+      toggleCustomerSubmenu(false);
+      if (!isExpanded) {
+        switchTab('panel-finance-billing');
+      }
+    });
+
+    customerTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isExpanded = customerSubmenu.classList.contains('expanded');
+      toggleCustomerSubmenu(!isExpanded);
+      toggleFinanceSubmenu(false);
+      if (!isExpanded) {
+        switchTab('panel-customer-leads');
+      }
+    });
+
+    function switchTab(targetId) {
+      sidebarItems.forEach(item => item.classList.remove('active'));
+      submenuItems.forEach(item => item.classList.remove('active'));
+      adminPanels.forEach(panel => panel.classList.remove('active'));
+
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      if (targetId.startsWith('panel-finance-')) {
+        const activeSubLink = Array.from(submenuItems).find(link => link.getAttribute('data-target') === targetId);
+        if (activeSubLink) activeSubLink.classList.add('active');
+        financeTrigger.classList.add('active');
+        toggleFinanceSubmenu(true);
+        toggleCustomerSubmenu(false);
+      } else if (targetId === 'panel-finance') {
+        switchTab('panel-finance-billing');
+      } else if (targetId.startsWith('panel-customer-') || targetId === 'panel-subscribers') {
+        const activeSubLink = Array.from(submenuItems).find(link => link.getAttribute('data-target') === targetId);
+        if (activeSubLink) activeSubLink.classList.add('active');
+        customerTrigger.classList.add('active');
+        toggleCustomerSubmenu(true);
+        toggleFinanceSubmenu(false);
+      } else if (targetId === 'panel-customer') {
+        switchTab('panel-customer-leads');
+      } else {
+        const activeLink = Array.from(sidebarItems).find(link => link.getAttribute('data-target') === targetId);
+        if (activeLink) activeLink.classList.add('active');
+        toggleFinanceSubmenu(false);
+        toggleCustomerSubmenu(false);
+      }
+    }
+
+    sidebarItems.forEach(item => {
+      if (item.id === 'sidebar-finance-trigger' || item.id === 'sidebar-customer-trigger') return;
+      item.addEventListener('click', (e) => {
+        const target = item.getAttribute('data-target');
+        if (target) {
+          switchTab(target);
+        }
+      });
+    });
+
+    submenuItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        const target = item.getAttribute('data-target');
+        if (target) {
+          switchTab(target);
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (hash === '#subscribers' || hash === '#customer-list') {
+        switchTab('panel-subscribers');
+      } else if (hash === '#customer-leads') {
+        switchTab('panel-customer-leads');
+      } else if (hash === '#customer-agents') {
+        switchTab('panel-customer-agents');
+      } else if (hash === '#finance-billing' || hash === '#finance') {
+        switchTab('panel-finance-billing');
+      } else if (hash === '#finance-payments') {
+        switchTab('panel-finance-payments');
+      } else if (hash === '#finance-utilities') {
+        switchTab('panel-finance-utilities');
+      } else {
+        switchTab('panel-overview');
+      }
+    });
+
+    if (window.location.hash) {
+      window.dispatchEvent(new Event('hashchange'));
+    }
+
+    // ==========================================================
+    // Finance Ledger Data & Logic
+    // ==========================================================
+    const ledger = [
+      { invoiceId: 'INV-FFE36A71', date: '2026-06-12', desc: 'Subscriber Invoices auto-settle', category: 'Subscription', type: 'Income', amount: 624108, status: 'Settled' },
+      { date: '2026-06-11', desc: 'SF Fiber Backbone Lease (Equinix)', category: 'Backbone Lease', type: 'Expense', amount: 48000, status: 'Settled' },
+      { date: '2026-06-10', desc: 'Cogent Transit Bandwidth 40G', category: 'Backbone Lease', type: 'Expense', amount: 35000, status: 'Settled' },
+      { date: '2026-06-08', desc: 'Co-location Power SF-1 / SJ-2', category: 'Colocation Power', type: 'Expense', amount: 15400, status: 'Settled' },
+      { date: '2026-06-05', desc: 'Staff Payroll (Engineering / Support)', category: 'Payroll', type: 'Expense', amount: 38000, status: 'Settled' },
+      { invoiceId: 'INV-E9B0311D', date: '2026-06-02', desc: 'AetherNet Setup Fee collections', category: 'Subscription', type: 'Income', amount: 5150, status: 'Settled' },
+      { date: '2026-06-01', desc: 'Digital Ads / Billboard Campaign', category: 'Marketing', type: 'Expense', amount: 6000, status: 'Settled' }
+    ];
+
+    const billingTableBody = document.getElementById('billing-ledger-rows');
+    const expenseTableBody = document.getElementById('expense-ledger-rows');
+
+    const incomeCardVal = document.getElementById('stat-finance-income');
+    const expenseCardVal = document.getElementById('stat-finance-expenses');
+    const paymentsSettledVal = document.getElementById('stat-payments-settled');
+    const paymentsPendingVal = document.getElementById('stat-payments-pending');
+    
+    const billingChartTotal = document.getElementById('billing-chart-total');
+    const expenseChartTotal = document.getElementById('expense-chart-total');
+
+    function generateInvoiceId() {
+      const chars = '0123456789ABCDEF';
+      let result = 'INV-';
+      for (let i = 0; i < 8; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+
+    function renderLedger() {
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let settledPayments = 0;
+      let pendingPayments = 0;
+
+      if (billingTableBody) billingTableBody.innerHTML = '';
+      if (expenseTableBody) expenseTableBody.innerHTML = '';
+
+      ledger.forEach(entry => {
+        if (entry.type === 'Income') {
+          totalIncome += entry.amount;
+          if (entry.status === 'Settled') {
+            settledPayments += entry.amount;
+          } else {
+            pendingPayments += entry.amount;
+          }
+
+          if (billingTableBody) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td style="font-family:monospace; font-weight:600; color:var(--cyan);">${entry.invoiceId || '-'}</td>
+              <td>${entry.date}</td>
+              <td style="font-weight:600;">${entry.desc}</td>
+              <td style="color:var(--text-muted); font-size:0.8rem;">${entry.category}</td>
+              <td style="font-weight:600; color:var(--green);">+$${entry.amount.toLocaleString()}</td>
+              <td><span class="badge ${entry.status === 'Settled' ? 'badge-green' : 'badge-amber'}">${entry.status}</span></td>
+            `;
+            billingTableBody.appendChild(tr);
+          }
+        } else {
+          totalExpense += entry.amount;
+
+          if (expenseTableBody) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${entry.date}</td>
+              <td style="font-weight:600;">${entry.desc}</td>
+              <td style="color:var(--text-muted); font-size:0.8rem;">${entry.category}</td>
+              <td style="font-weight:600; color:#f87171;">-$${entry.amount.toLocaleString()}</td>
+              <td><span class="badge ${entry.status === 'Settled' ? 'badge-green' : 'badge-amber'}">${entry.status}</span></td>
+            `;
+            expenseTableBody.appendChild(tr);
+          }
+        }
+      });
+
+      if (incomeCardVal) incomeCardVal.textContent = `$${totalIncome.toLocaleString()}`;
+      if (expenseCardVal) expenseCardVal.textContent = `$${totalExpense.toLocaleString()}`;
+      if (paymentsSettledVal) paymentsSettledVal.textContent = `$${settledPayments.toLocaleString()}`;
+      if (paymentsPendingVal) paymentsPendingVal.textContent = `$${pendingPayments.toLocaleString()}`;
+      
+      if (billingChartTotal) billingChartTotal.textContent = `$${totalIncome.toLocaleString()}`;
+      if (expenseChartTotal) expenseChartTotal.textContent = `$${totalExpense.toLocaleString()}`;
+    }
+
+    window.testGateway = function(gatewayName) {
+      logToTerminal(`/tool fetch url="https://aethernet.net/api/v1/${gatewayName.toLowerCase()}-hook" keep-result=no`, 'cmd');
+      logToTerminal(`[API] Initiating test payment trigger signature for ${gatewayName}...`, 'info');
+      setTimeout(() => {
+        logToTerminal(`[API] Webhook signature validated. Received HTTP 200 OK from ${gatewayName} Gateway.`, 'success');
+        
+        const paymentsList = document.getElementById('recent-payments-list');
+        if (paymentsList) {
+          const attempt = document.createElement('div');
+          attempt.style.background = 'rgba(0, 242, 254, 0.05)';
+          attempt.style.border = '1px solid rgba(0, 242, 254, 0.15)';
+          attempt.style.borderRadius = '6px';
+          attempt.style.padding = '0.6rem';
+          attempt.style.display = 'flex';
+          attempt.style.justifyContent = 'space-between';
+          attempt.style.alignItems = 'center';
+          attempt.style.animation = 'slideUp 0.3s ease-out';
+          attempt.innerHTML = `
+            <div>
+              <h5 style="margin:0; font-size:0.8rem;">Diagnostics (Mock Client)</h5>
+              <p style="margin:0; font-size:0.75rem; color:var(--text-muted);">Invoice #DIAG-TEST • ${gatewayName} Diagnostics</p>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-green">Success</span>
+              <p style="margin:0; font-size:0.75rem; font-weight:600; color:var(--green);">$150.00</p>
+            </div>
+          `;
+          paymentsList.insertBefore(attempt, paymentsList.firstChild);
+        }
+      }, 800);
+    };
+
+    // Single Billing custom modal bindings & logic
+    const singleModal = document.getElementById('modal-single-billing');
+    const singleAccountSelect = document.getElementById('single-account');
+    const btnShowBillingForm = document.getElementById('btn-show-billing-form');
+    const btnCloseSingleModal = document.getElementById('btn-close-single-modal');
+    const btnCancelSingleModal = document.getElementById('btn-cancel-single-modal');
+    const formSingleBilling = document.getElementById('form-single-billing');
+
+    function populateSingleAccounts() {
+      if (!singleAccountSelect) return;
+      singleAccountSelect.innerHTML = '<option value="" disabled selected>Select account</option>';
+      
+      const activeSubs = subscribers.filter(s => s.active);
+      activeSubs.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub.id;
+        opt.textContent = `${sub.name} (${plansMapping[sub.plan]} plan)`;
+        singleAccountSelect.appendChild(opt);
+      });
+    }
+
+    if (btnShowBillingForm && singleModal) {
+      btnShowBillingForm.addEventListener('click', () => {
+        populateSingleAccounts();
+        const now = new Date();
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        document.getElementById('single-month').value = months[now.getMonth()];
+        document.getElementById('single-year').value = now.getFullYear().toString();
+        singleModal.classList.add('active');
+      });
+    }
+
+    function closeSingleModal() {
+      if (singleModal) {
+        singleModal.classList.remove('active');
+      }
+    }
+
+    if (btnCloseSingleModal) btnCloseSingleModal.addEventListener('click', closeSingleModal);
+    if (btnCancelSingleModal) btnCancelSingleModal.addEventListener('click', closeSingleModal);
+
+    // Add Customer custom modal bindings & logic
+    const customerModal = document.getElementById('modal-add-customer');
+    const btnAddCustomer = document.getElementById('btn-add-customer');
+    const btnCloseCustomerModal = document.getElementById('btn-close-customer-modal');
+    const btnCancelCustomerModal = document.getElementById('btn-cancel-customer-modal');
+    const formAddCustomer = document.getElementById('form-add-customer');
+
+    if (btnAddCustomer && customerModal) {
+      btnAddCustomer.addEventListener('click', () => {
+        // Pre-fill IP Address with a random ending octet for convenience
+        const randomOctet = Math.floor(Math.random() * 254) + 1;
+        document.getElementById('cust-ip').value = `10.42.100.${randomOctet}`;
+        document.getElementById('cust-name').value = '';
+        document.getElementById('cust-email').value = '';
+        document.getElementById('cust-plan').value = '3';
+        document.getElementById('cust-location').value = 'SF';
+        customerModal.classList.add('active');
+      });
+    }
+
+    function closeCustomerModal() {
+      if (customerModal) {
+        customerModal.classList.remove('active');
+      }
+    }
+
+    if (btnCloseCustomerModal) btnCloseCustomerModal.addEventListener('click', closeCustomerModal);
+    if (btnCancelCustomerModal) btnCancelCustomerModal.addEventListener('click', closeCustomerModal);
+
+    if (formAddCustomer) {
+      formAddCustomer.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('cust-name').value.trim();
+        const email = document.getElementById('cust-email').value.trim();
+        const plan = document.getElementById('cust-plan').value;
+        const location = document.getElementById('cust-location').value;
+        const ip = document.getElementById('cust-ip').value.trim();
+
+        // Validate IP
+        if (!ip.match(/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/)) {
+          alert("Please enter a valid IP address matching the 10.x.x.x network range.");
+          return;
+        }
+
+        // Duplicate checks
+        const nameExists = subscribers.some(s => s.name.toLowerCase() === name.toLowerCase());
+        if (nameExists) {
+          alert(`Warning: A subscriber named "${name}" already exists.`);
+          return;
+        }
+
+        const ipExists = subscribers.some(s => s.ip === ip);
+        if (ipExists) {
+          alert(`Warning: IP address ${ip} is already assigned to another subscriber.`);
+          return;
+        }
+
+        const newId = subscribers.length > 0 ? Math.max(...subscribers.map(s => s.id)) + 1 : 101;
+
+        // Add to array
+        subscribers.push({
+          id: newId,
+          name: name,
+          email: email,
+          ip: ip,
+          plan: plan,
+          active: true,
+          location: location
+        });
+
+        // Log to CCR simple queue terminal commands
+        const qName = `queue_${name.toLowerCase().replace(' ', '_')}`;
+        const speedText = plansMapping[plan];
+        logToTerminal(`/queue simple add name="${qName}" target=${ip} max-limit=${speedText}/${speedText} comment="Fiber client"`, 'cmd');
+        logToTerminal(`[API] Customer "${name}" registered with static IP ${ip} on ${speedText} speed tier.`, 'success');
+
+        // Re-render
+        renderSubscribers();
+        
+        // Update stats active count dynamically
+        const statSubVal = document.getElementById('stat-subscribers-val');
+        if (statSubVal) {
+          let currentVal = parseInt(statSubVal.innerText.replace(/,/g, ''));
+          if (!isNaN(currentVal)) {
+            statSubVal.innerText = (currentVal + 1).toLocaleString();
+          }
+        }
+
+        closeCustomerModal();
+        alert(`Customer "${name}" has been successfully added to AetherNet registry.`);
+      });
+    }
+
+    if (formSingleBilling) {
+      formSingleBilling.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const subId = parseInt(singleAccountSelect.value);
+        const month = document.getElementById('single-month').value;
+        const year = document.getElementById('single-year').value;
+
+        const sub = subscribers.find(s => s.id === subId);
+        if (!sub) {
+          alert("Selected subscriber not found.");
+          return;
+        }
+
+        const alreadyBilled = ledger.some(entry => 
+          entry.type === 'Income' && 
+          entry.desc.includes(sub.name) && 
+          entry.desc.includes(`${month} ${year}`)
+        );
+
+        if (alreadyBilled) {
+          alert(`Warning: ${sub.name} has already been billed for ${month} ${year}.`);
+          return;
+        }
+
+        let amount = 49;
+        if (sub.plan === '1') amount = 29;
+        if (sub.plan === '2') amount = 39;
+        if (sub.plan === '3') amount = 49;
+        if (sub.plan === '4') amount = 59;
+        if (sub.plan === '5') amount = 79;
+
+        const invId = generateInvoiceId();
+        const desc = `Subscription for ${sub.name} (${plansMapping[sub.plan]}) - ${month} ${year}`;
+        const date = new Date().toISOString().split('T')[0];
+
+        ledger.unshift({
+          invoiceId: invId,
+          date: date,
+          desc: desc,
+          category: 'Subscription',
+          type: 'Income',
+          amount: amount,
+          status: 'Settled'
+        });
+
+        logToTerminal(`[API] Generated single invoice ${invId} for ${sub.name} - Amount: $${amount}`, 'success');
+        
+        renderLedger();
+        closeSingleModal();
+        alert(`Invoice ${invId} successfully generated for ${sub.name} (${month} ${year})!`);
+      });
+    }
+
+    // Bulk Billing custom modal bindings & logic
+    const btnBulkGenerate = document.getElementById('btn-bulk-generate');
+    const bulkModal = document.getElementById('modal-bulk-billing');
+    const btnCloseBulkModal = document.getElementById('btn-close-bulk-modal');
+    const btnCancelBulkModal = document.getElementById('btn-cancel-bulk-modal');
+    const formBulkBilling = document.getElementById('form-bulk-billing');
+
+    if (btnBulkGenerate && bulkModal) {
+      btnBulkGenerate.addEventListener('click', () => {
+        // Pre-fill month/year based on current date
+        const now = new Date();
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        document.getElementById('bulk-month').value = months[now.getMonth()];
+        document.getElementById('bulk-year').value = now.getFullYear().toString();
+        
+        bulkModal.classList.add('active');
+      });
+    }
+
+    function closeBulkModal() {
+      if (bulkModal) {
+        bulkModal.classList.remove('active');
+      }
+    }
+
+    if (btnCloseBulkModal) btnCloseBulkModal.addEventListener('click', closeBulkModal);
+    if (btnCancelBulkModal) btnCancelBulkModal.addEventListener('click', closeBulkModal);
+
+    if (formBulkBilling) {
+      formBulkBilling.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const month = document.getElementById('bulk-month').value;
+        const year = document.getElementById('bulk-year').value;
+        const coverage = document.getElementById('bulk-coverage').value;
+
+        // Filter active subscribers
+        let targets = subscribers.filter(s => s.active);
+        if (coverage !== 'All') {
+          targets = targets.filter(s => s.location === coverage);
+        }
+
+        if (targets.length === 0) {
+          alert(`No active subscribers found in the selected area (${coverage === 'All' ? 'All Areas' : coverage}).`);
+          return;
+        }
+
+        logToTerminal(`/ip accounting snapshot save`, 'cmd');
+        logToTerminal(`[API] Scan starting: monthly billing snapshot for ${month} ${year} (${coverage === 'All' ? 'All Areas' : coverage})...`, 'info');
+
+        setTimeout(() => {
+          let count = 0;
+          let skipped = 0;
+          let totalBilled = 0;
+          const date = new Date().toISOString().split('T')[0];
+
+          targets.forEach(sub => {
+            // Check if already billed for this month/year combo
+            const alreadyBilled = ledger.some(entry => 
+              entry.type === 'Income' && 
+              entry.desc.includes(sub.name) && 
+              entry.desc.includes(`${month} ${year}`)
+            );
+
+            if (alreadyBilled) {
+              logToTerminal(`[API] Skip: ${sub.name} already invoiced for ${month} ${year}.`, 'info');
+              skipped++;
+              return;
+            }
+
+            let amount = 49;
+            if (sub.plan === '1') amount = 29;
+            if (sub.plan === '2') amount = 39;
+            if (sub.plan === '3') amount = 49;
+            if (sub.plan === '4') amount = 59;
+            if (sub.plan === '5') amount = 79;
+
+            const invId = generateInvoiceId();
+            const desc = `Subscription for ${sub.name} (${plansMapping[sub.plan]}) - ${month} ${year}`;
+
+            ledger.unshift({
+              invoiceId: invId,
+              date: date,
+              desc: desc,
+              category: 'Subscription',
+              type: 'Income',
+              amount: amount,
+              status: 'Settled'
+            });
+
+            logToTerminal(`[API] Generated invoice ${invId} for ${sub.name} - Amount: $${amount}`, 'success');
+            totalBilled += amount;
+            count++;
+          });
+
+          logToTerminal(`[API] Bulk billing completed. Invoiced: ${count}, Skipped: ${skipped}. Total: $${totalBilled}`, 'success');
+          renderLedger();
+          closeBulkModal();
+          alert(`Bulk billing complete!\nInvoices Generated: ${count}\nSkipped (Already Billed): ${skipped}\nTotal Billed: $${totalBilled}`);
+        }, 1000);
+      });
+    }
+
+    const expenseForm = document.getElementById('expense-form');
+    const showExpenseBtn = document.getElementById('btn-show-expense-form');
+    const cancelExpenseBtn = document.getElementById('btn-cancel-expense');
+
+    if (showExpenseBtn && expenseForm && cancelExpenseBtn) {
+      showExpenseBtn.addEventListener('click', () => {
+        expenseForm.style.display = 'block';
+      });
+      cancelExpenseBtn.addEventListener('click', () => {
+        expenseForm.style.display = 'none';
+        expenseForm.reset();
+      });
+      expenseForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desc = document.getElementById('exp-desc').value;
+        const category = document.getElementById('exp-category').value;
+        const amount = parseFloat(document.getElementById('exp-amount').value);
+        const date = new Date().toISOString().split('T')[0];
+
+        ledger.unshift({ date, desc, category, type: 'Expense', amount, status: 'Settled' });
+        
+        if (category === 'Hardware') {
+          logToTerminal(`/system inventory upgrade lease-cost=${amount}`, 'cmd');
+          logToTerminal(`[System] Synced hardware asset transaction: $${amount} logged.`, 'success');
+        } else {
+          logToTerminal(`[API] Expense ledger sync completed: recorded Expense of $${amount}.`, 'info');
+        }
+
+        renderLedger();
+        expenseForm.style.display = 'none';
+        expenseForm.reset();
+      });
+    }
+
+    renderLedger();
+
+    // Mobile Navigation Drawer Toggle
+    const mobileBtn = document.getElementById('portal-menu-btn');
+    const sidebar = document.getElementById('portal-sidebar');
+    const overlay = document.getElementById('portal-overlay');
+
+    if (mobileBtn && sidebar && overlay) {
+      function toggleMobileMenu() {
+        sidebar.classList.toggle('menu-mobile-open');
+        overlay.style.display = sidebar.classList.contains('menu-mobile-open') ? 'block' : 'none';
+      }
+
+      mobileBtn.addEventListener('click', toggleMobileMenu);
+      overlay.addEventListener('click', toggleMobileMenu);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | AetherNet</title>
+  <meta name="description" content="Sign up for AetherNet internet service. Select your symmetrical fiber speed tier up to 500 Mbps.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark">
+  <!-- Interactive canvas background -->
+  <canvas id="network-canvas" class="network-canvas"></canvas>
+
+  <div class="auth-page">
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span class="logo-text">Aether<span class="text-cyan">Net</span></span>
+        </a>
+        <h2>Create Account</h2>
+        <p>Get started with next-generation fiber</p>
+      </div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="plan-select">Select Speed Tier</label>
+          <select id="plan-select" class="admin-select-speed" style="width: 100%; height: auto; padding: 0.75rem 1rem; font-size: 0.95rem; border-radius: 8px;">
+            <option value="1">50 Mbps Symmetrical - $29/mo</option>
+            <option value="2">100 Mbps Symmetrical - $39/mo</option>
+            <option value="3" selected>200 Mbps Symmetrical - $49/mo</option>
+            <option value="4">300 Mbps Symmetrical - $59/mo</option>
+            <option value="5">500 Mbps Symmetrical - $69/mo</option>
+          </select>
+        </div>
+
+        <!-- Plan preview details box -->
+        <div class="plan-select-preview">
+          <span>Selected Speed: <span id="preview-speed" style="color: var(--cyan);">200 Mbps</span></span>
+          <span class="plan-price-tag" id="preview-price">$49/mo</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label class="form-checkbox">
+            <input type="checkbox" required>
+            <span>I agree to the Terms of Service & Privacy Policy</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Order Now</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Canvas background logic
+    const canvas = document.getElementById('network-canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let particleCount = 40;
+      let connectionDistance = 120;
+      
+      if (window.innerWidth < 768) {
+        particleCount = 20;
+        connectionDistance = 90;
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = (Math.random() - 0.5) * 0.3;
+          this.vy = (Math.random() - 0.5) * 0.3;
+          this.radius = Math.random() * 2 + 1;
+          this.color = Math.random() > 0.5 ? 'rgba(6, 182, 212, 0.4)' : 'rgba(168, 85, 247, 0.3)';
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < connectionDistance) {
+              const alpha = (1 - dist / connectionDistance) * 0.15;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Dynamic Select Updates
+    const select = document.getElementById('plan-select');
+    const previewSpeed = document.getElementById('preview-speed');
+    const previewPrice = document.getElementById('preview-price');
+
+    const planPrices = {
+      '1': { speed: '50 Mbps', price: '$29/mo' },
+      '2': { speed: '100 Mbps', price: '$39/mo' },
+      '3': { speed: '200 Mbps', price: '$49/mo' },
+      '4': { speed: '300 Mbps', price: '$59/mo' },
+      '5': { speed: '500 Mbps', price: '$69/mo' }
+    };
+
+    function updatePreview() {
+      const key = select.value;
+      const data = planPrices[key];
+      if (data) {
+        previewSpeed.textContent = data.speed;
+        previewPrice.textContent = data.price;
+      }
+    }
+
+    select.addEventListener('change', updatePreview);
+
+    // Form Submit
+    document.getElementById('signup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Store choice in local storage to dynamic personalize the client portal
+      const selectedPlanIndex = select.value;
+      const selectedPlan = planPrices[selectedPlanIndex];
+      localStorage.setItem('aethernet_selected_plan_name', selectedPlan.speed);
+      localStorage.setItem('aethernet_selected_plan_price', selectedPlan.price.replace('/mo', ''));
+      localStorage.setItem('aethernet_selected_plan_speed', selectedPlan.speed.split(' ')[0]);
+
+      window.location.href = 'portal.html';
+    });
+  </script>
+</body>
+</html>

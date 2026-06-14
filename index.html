@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherNet | Next-Generation Fiber Optic Internet</title>
+  <meta name="description" content="Experience symmetrical fiber speeds up to 500 Mbps with AetherNet. No data caps, no contracts, just pure speed. Check availability today.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Network Canvas Background -->
+  <canvas id="network-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="#" class="logo" id="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="30" height="30">
+          <circle cx="12" cy="12" r="10" stroke="url(#logo-grad)" stroke-width="2.5" fill="none" />
+          <path d="M12 2a10 10 0 0 1 10 10c0 1.5-.5 3-1.5 4L12 12V2z" fill="url(#logo-grad-inner)" />
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8a2be2" />
+              <stop offset="100%" stop-color="#00ffff" />
+            </linearGradient>
+            <linearGradient id="logo-grad-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.8" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Aether<span>Net</span></span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="#plans" class="nav-link">Internet Plans</a>
+        <a href="#coverage" class="nav-link">Coverage</a>
+        <a href="#why-us" class="nav-link">Why AetherNet</a>
+        <a href="#status" class="nav-link">Network Status</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="login.html" class="nav-link" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; width: 100%; text-align: center; color: var(--cyan); display: none;" id="mobile-nav-login">Client Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#coverage" class="btn btn-glass" id="nav-btn-check">Check Availability</a>
+        <a href="login.html" class="btn btn-secondary" id="nav-btn-login" style="padding: 0.5rem 1.25rem; font-size: 0.9rem; margin-left: 0.5rem;">Client Login</a>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Now Available in Selected Metro Regions
+        </div>
+        <h1 class="hero-title">The Speed of Light, <br><span class="text-glow">Redefined.</span></h1>
+        <p class="hero-subtitle">
+          Experience hyper-fast symmetrical internet. Up to 500 Mbps upload and download speeds. No data caps, no hidden fees, and zero annual contracts.
+        </p>
+        <div class="hero-buttons">
+          <a href="#plans" class="btn btn-primary" id="hero-btn-plans">Explore Plans</a>
+          <a href="#coverage" class="btn btn-secondary" id="hero-btn-coverage">Check Your Address</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-value">500 Mbps</span>
+            <span class="metric-label">Max Speed</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">&lt; 4ms</span>
+            <span class="metric-label">Ultra-low Ping</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">99.99%</span>
+            <span class="metric-label">Uptime Guarantee</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="speed-dial-card glass">
+          <div class="dial-container">
+            <svg class="speedometer" viewBox="0 0 200 200">
+              <circle class="speedometer-bg" cx="100" cy="100" r="80" />
+              <circle class="speedometer-progress" id="hero-speed-progress" cx="100" cy="100" r="80" />
+            </svg>
+            <div class="dial-content">
+              <span class="dial-number" id="hero-speed-num">200</span>
+              <span class="dial-unit">Mbps</span>
+              <span class="dial-sub">Symmetrical Speed</span>
+            </div>
+          </div>
+          <div class="speed-indicator-pills">
+            <div class="pill active">Download</div>
+            <div class="pill active">Upload</div>
+          </div>
+          <div class="live-activity-feed">
+            <div class="feed-header">
+              <span>Ideal for:</span>
+            </div>
+            <ul class="activity-list" id="hero-activities-list">
+              <li>8K UHD Streaming (Multiple Devices)</li>
+              <li>Lag-Free Pro Competitive Gaming</li>
+              <li>Instantly Transferring 100GB+ Files</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speed Planner / Customizer Section -->
+  <section class="plans-section" id="plans">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Select Your Speed. Own Your Bandwidth.</h2>
+        <p class="section-subtitle">Use our interactive planner to find the perfect connection for your household or business needs.</p>
+      </div>
+
+      <div class="plans-planner-wrapper">
+        <div class="planner-card glass">
+          <div class="planner-slider-container">
+            <div class="slider-header">
+              <h3>Choose Your Tier</h3>
+              <span class="speed-display-badge" id="slider-speed-badge">200 Mbps</span>
+            </div>
+            
+            <div class="range-slider-wrapper">
+              <input type="range" id="speed-slider" min="1" max="5" value="3" step="1" aria-label="Internet speed planner slider">
+              <div class="slider-ticks">
+                <span data-val="1">50M</span>
+                <span data-val="2">100M</span>
+                <span data-val="3">200M</span>
+                <span data-val="4">300M</span>
+                <span data-val="5">500M</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-details-grid">
+            <div class="planner-features">
+              <h4>Included with Plan</h4>
+              <ul class="features-list" id="slider-features-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <div class="planner-pricing">
+              <div class="price-box">
+                <span class="currency">$</span>
+                <span class="price-value" id="slider-price">49</span>
+                <span class="period">/mo</span>
+              </div>
+              <p class="price-sub">Price locked for 2 years. Taxes & equipment included.</p>
+              <a href="signup.html" class="btn btn-primary btn-full" id="slider-cta-btn" style="display: flex; justify-content: center; align-items: center;">Order 200 Mbps Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage Checker Section -->
+  <section class="coverage-section" id="coverage">
+    <div class="container">
+      <div class="coverage-grid">
+        <div class="coverage-content">
+          <h2 class="section-title">Is AetherNet in Your Area?</h2>
+          <p class="section-subtitle">
+            We are expanding our high-speed fiber grid rapidly across metropolitan hubs. Enter your details to instantly check regional availability.
+          </p>
+          <div class="coverage-map-mockup glass">
+            <!-- Simulated high-tech grid map pattern -->
+            <div class="map-grid"></div>
+            <div class="map-ping ping-1"></div>
+            <div class="map-ping ping-2"></div>
+            <div class="map-ping ping-3"></div>
+            <div class="map-active-routes"></div>
+            <div class="map-legend">
+              <span class="legend-dot active"></span> Active Fiber Grid
+              <span class="legend-dot expansion"></span> Under Construction
+            </div>
+          </div>
+        </div>
+
+        <div class="coverage-checker-card glass">
+          <h3>Check System Address</h3>
+          <p>Provide your address and zip code below to run a real-time signal test to the closest AetherNet optical node.</p>
+          
+          <form id="checker-form" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="checker-address">Street Address</label>
+              <input type="text" id="checker-address" placeholder="123 Main Street" required>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group col-8">
+                <label for="checker-city">City</label>
+                <input type="text" id="checker-city" placeholder="San Francisco" required>
+              </div>
+              <div class="form-group col-4">
+                <label for="checker-zip">Zip Code</label>
+                <input type="text" id="checker-zip" placeholder="94103" maxlength="5" pattern="[0-9]{5}" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="btn-check-availability">
+              Verify Optical Connection
+            </button>
+          </form>
+
+          <!-- Interactive Results Feed -->
+          <div class="checker-results" id="checker-results" style="display: none;">
+            <div class="loading-sequence" id="checker-loading">
+              <div class="spinner"></div>
+              <ul class="loading-steps">
+                <li id="step-1" class="step">Locating nearest fiber split node...</li>
+                <li id="step-2" class="step">Testing signal attenuation...</li>
+                <li id="step-3" class="step">Calculating maximum loop speed...</li>
+              </ul>
+            </div>
+
+            <div class="results-content" id="checker-success" style="display: none;">
+              <div class="success-header">
+                <svg viewBox="0 0 24 24" width="32" height="32" class="icon-success">
+                  <circle cx="12" cy="12" r="10" fill="#10b981" />
+                  <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div>
+                  <h4>Great News! Symmetrical Fiber is Available.</h4>
+                  <p id="success-address-text">123 Main Street, San Francisco, CA</p>
+                </div>
+              </div>
+              
+              <div class="results-stats">
+                <div class="stat-box">
+                  <span class="stat-title">Max Available Speed</span>
+                  <span class="stat-number text-cyan">500 Mbps</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-title">Estimated Installation</span>
+                  <span class="stat-number">2-3 Days</span>
+                </div>
+              </div>
+
+              <div class="results-badge">
+                <span>Free Next-Gen WiFi Router Setup Included</span>
+              </div>
+              
+              <a href="#plans" class="btn btn-primary btn-full" id="results-cta">Configure Packages</a>
+            </div>
+            
+            <div class="results-content" id="checker-partial" style="display: none;">
+              <div class="success-header">
+                <svg viewBox="0 0 24 24" width="32" height="32" class="icon-warning">
+                  <circle cx="12" cy="12" r="10" fill="#f59e0b" />
+                  <path d="M12 9v4M12 15h.01" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <h4>Under Expansion. Coming Soon!</h4>
+                  <p id="partial-address-text"></p>
+                </div>
+              </div>
+              <p>Fiber is currently being laid in your immediate neighborhood. Pre-register below to lock in early bird pricing and get installation prioritized.</p>
+              <button class="btn btn-secondary btn-full" id="btn-pre-register">Pre-Register Address</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid Section -->
+  <section class="features-section" id="why-us">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">The Fiber Optic Advantage</h2>
+        <p class="section-subtitle">Unlike cable or DSL networks, AetherNet is built from the ground up on direct fiber to the premises.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Card 1 -->
+        <div class="feature-card glass">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="36" height="36" stroke="#00ffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3>Symmetrical Speeds</h3>
+          <p>Say goodbye to slow uploads. Upload photos, videos, and large datasets just as fast as you stream them. Symmetrical fiber is the ultimate link.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card glass">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="36" height="36" stroke="#d946ef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Absolutely No Hidden Fees</h3>
+          <p>What you see is what you pay. No router rental costs, no technology activation fees, and no surprising increases at the end of the year.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card glass">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="36" height="36" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3>Next-Gen Hardware</h3>
+          <p>Every plan comes with a premium Wi-Fi 6E/7 Gateway router featuring multi-gig ports to broadcast blazing fast wireless connectivity throughout your home.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="feature-card glass">
+          <div class="feature-icon-wrapper">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="36" height="36" stroke="#10b981" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <h3>99.99% Guaranteed Uptime</h3>
+          <p>Our network monitors trace link states in real-time. Direct paths, redundant fiber backbones, and zero electromagnetic interference ensure your network is online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Live Monitor Section -->
+  <section class="status-section" id="status">
+    <div class="container">
+      <div class="status-grid">
+        <div class="status-info">
+          <div class="hero-badge">
+            <span class="pulse-dot green"></span> Live System Status
+          </div>
+          <h2 class="section-title">Transparent Reliability</h2>
+          <p class="section-subtitle">
+            We display our active performance metrics directly to the public. Run a virtual live test to see how AetherNet backbone route latencies compare in real-time.
+          </p>
+          <div class="uptime-bar-card glass">
+            <div class="uptime-header">
+              <span>Backbone Routing Health</span>
+              <span class="text-green">99.998% Uptime</span>
+            </div>
+            <div class="uptime-ticks">
+              <!-- 30 ticks representing days, colored green -->
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+              <span class="tick green"></span><span class="tick green"></span><span class="tick green"></span>
+            </div>
+            <div class="uptime-footer">
+              <span>30 Days Ago</span>
+              <span>Today</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-monitor-card glass">
+          <div class="monitor-header">
+            <h3>Diagnostic Core Status</h3>
+            <span class="online-indicator">Online</span>
+          </div>
+
+          <div class="monitor-grid">
+            <div class="monitor-item">
+              <span class="monitor-label">Node Ping Latency</span>
+              <span class="monitor-val text-cyan" id="ping-val">3 ms</span>
+            </div>
+            <div class="monitor-item">
+              <span class="monitor-label">Active Jitter</span>
+              <span class="monitor-val" id="jitter-val">0.2 ms</span>
+            </div>
+            <div class="monitor-item">
+              <span class="monitor-label">BGP Capacity Utilized</span>
+              <span class="monitor-val" id="capacity-val">68.4%</span>
+            </div>
+            <div class="monitor-item">
+              <span class="monitor-label">Optical Attenuation</span>
+              <span class="monitor-val text-green">-14.2 dBm</span>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Wave Graph -->
+          <div class="wave-graph-container">
+            <svg class="wave-graph" viewBox="0 0 300 80">
+              <path id="network-wave" d="M0,40 Q30,20 60,40 T120,40 T180,40 T240,40 T300,40" fill="none" stroke="url(#wave-grad)" stroke-width="2" />
+              <defs>
+                <linearGradient id="wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00ffff" />
+                  <stop offset="50%" stop-color="#8a2be2" />
+                  <stop offset="100%" stop-color="#00ffff" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">What Our Users Are Saying</h2>
+        <p class="section-subtitle">AetherNet is powering households, content creators, and remote developers with next-tier speeds.</p>
+      </div>
+
+      <div class="testimonials-slider-container">
+        <div class="testimonials-carousel" id="testimonials-carousel">
+          
+          <!-- Slide 1 -->
+          <div class="testimonial-slide active">
+            <div class="testimonial-card glass">
+              <div class="quote-icon">“</div>
+              <p class="testimonial-text">
+                As a software engineer working from home, I push huge builds and pull gigabytes of docker images daily. AetherNet's symmetrical upload speeds have reduced my sync delays to practically zero.
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);">MK</div>
+                <div>
+                  <h4 class="author-name">Marcus K.</h4>
+                  <p class="author-title">Senior DevOps Engineer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card glass">
+              <div class="quote-icon">“</div>
+              <p class="testimonial-text">
+                Downloading updates used to mean scheduling hours when nobody was streaming. Now, an entire 80GB game takes less than 10 minutes. Streaming 4K is instant. The latency is practically non-existent.
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">SL</div>
+                <div>
+                  <h4 class="author-name">Sarah L.</h4>
+                  <p class="author-title">Twitch Creator & Streamer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card glass">
+              <div class="quote-icon">“</div>
+              <p class="testimonial-text">
+                Running a graphic design studio means transferring multi-gigabyte video renders to our cloud repositories constantly. The 500 Mbps connection has accelerated our workflows dramatically. Exceptional support too!
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background: linear-gradient(135deg, #10b981, #06b6d4);">DA</div>
+                <div>
+                  <h4 class="author-name">Daniel A.</h4>
+                  <p class="author-title">Creative Director, PixelCorp</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-arrow arrow-left" id="prev-testimonial" aria-label="Previous testimonial">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="slider-dots" id="slider-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+          </div>
+          <button class="slider-arrow arrow-right" id="next-testimonial" aria-label="Next testimonial">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Get transparent answers to our installation, connection, and billing questions.</p>
+      </div>
+
+      <div class="faq-list-wrapper">
+        <!-- FAQ 1 -->
+        <div class="faq-item glass">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Do you require annual contracts?</span>
+            <svg class="faq-arrow" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>No. AetherNet works completely on a month-to-month basis. You can cancel, upgrade, or downgrade your plan at any point without termination fees or contract penalties.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item glass">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>What are symmetrical upload and download speeds?</span>
+            <svg class="faq-arrow" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>Most cable and DSL providers offer high download speeds but extremely limited upload speeds (e.g. 500 Mbps download but only 20 Mbps upload). AetherNet fiber is symmetrical, meaning your uploads run at the exact same blazing-fast rates as downloads. This is critical for gaming, video calling, cloud backups, and publishing large files.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item glass">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Is the equipment rent free?</span>
+            <svg class="faq-arrow" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>Yes. All of our plans include a high-performance AetherNet Wi-Fi 6E or Wi-Fi 7 Gateway router at no extra monthly fee. There are no hidden lease fees or technology maintenance surcharges.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item glass">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>How does the installation process work?</span>
+            <svg class="faq-arrow" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p>Once you check availability and select your plan, we'll schedule a professional installation. A certified technician will run a physical fiber optic line directly to your building, install the Optical Network Terminal (ONT), configure your router, and ensure all your devices connect with maximum signal strength. The typical installation takes about 1-2 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner / Contact -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-banner glass text-center">
+        <h2 class="cta-title">Connect to the Future Today</h2>
+        <p class="cta-subtitle">Don't settle for throttling and data caps. Join the next generation of internet speed.</p>
+        
+        <form class="cta-form" id="newsletter-form">
+          <div class="input-group">
+            <input type="email" id="newsletter-email" placeholder="Enter your email to receive regional promos" required aria-label="Newsletter email">
+            <button type="submit" class="btn btn-primary">Stay Updated</button>
+          </div>
+        </form>
+        <div id="newsletter-feedback" class="form-feedback" style="display: none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24">
+            <circle cx="12" cy="12" r="10" stroke="url(#logo-grad-footer)" stroke-width="2.5" fill="none" />
+            <path d="M12 2a10 10 0 0 1 10 10c0 1.5-.5 3-1.5 4L12 12V2z" fill="url(#logo-grad-footer-inner)" />
+            <defs>
+              <linearGradient id="logo-grad-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8a2be2" />
+                <stop offset="100%" stop-color="#00ffff" />
+              </linearGradient>
+              <linearGradient id="logo-grad-footer-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">Aether<span>Net</span></span>
+        </a>
+        <p class="footer-desc">Premium fiber optic solutions delivering high-bandwidth low-latency connectivity for residences and businesses.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#plans">Residential Fiber</a></li>
+          <li><a href="#plans">Business Internet</a></li>
+          <li><a href="#plans">Multi-Gig plans</a></li>
+          <li><a href="#coverage">Coverage Map</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">Installation Help</a></li>
+          <li><a href="#faq">Troubleshooting</a></li>
+          <li><a href="#status">Network Health</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Corporate</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AetherNet Broadband Inc. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="#" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
